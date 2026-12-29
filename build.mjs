@@ -1,0 +1,2 @@
+import {build} from 'esbuild';import fs from 'fs';
+const r=await build({entryPoints:['src/main.js'],bundle:true,minify:true,format:'iife',write:false,legalComments:'none',loader:{'.webp':'dataurl'}});const js=r.outputFiles[0].text.replace(/<\/script/g,'<\\/script');fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',fs.readFileSync('src/index.html','utf8').replace('/*BUNDLE*/',()=>`requestAnimationFrame(()=>setTimeout(()=>{${js}},30))`));console.log('dist/index.html',(fs.statSync('dist/index.html').size/1048576).toFixed(1)+' MB');

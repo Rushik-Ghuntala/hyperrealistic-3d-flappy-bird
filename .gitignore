@@ -1,0 +1,8 @@
+node_modules/
+video/
+art/out/
+art/*.log
+__pycache__/
+.DS_Store
+.vercel/
+.env*

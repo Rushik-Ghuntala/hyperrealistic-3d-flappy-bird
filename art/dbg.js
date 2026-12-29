@@ -1,0 +1,12 @@
+window.w=__wb;w.dbg.hold=1;w.S.bot=1;w.R.info.autoReset=false;window.g2=w.R.getContext();window.pp=new Uint8Array(4);
+window.go=(n,dt=1/60)=>{for(let i=0;i<n;i++){w.S.t+=dt;w.G.t.value=w.S.t;w.step(dt/2);w.step(dt/2);w.place(dt)}w.draw(dt);w.S.t+=dt;w.step(dt);w.draw(dt)};
+window.fin=()=>{w.R.setRenderTarget(null);g2.readPixels(0,0,1,1,g2.RGBA,g2.UNSIGNED_BYTE,pp)};
+window.tm=(n=14)=>{const a=[];for(let i=0;i<n;i++){const t=performance.now();w.S.s+=.16;w.draw();fin();a.push(performance.now()-t)}a.sort((x,y)=>x-y);return +a[n>>1].toFixed(1)};
+window.cnt=()=>{w.R.info.reset();w.draw();const r=w.R.info.render;return r.calls+' calls '+(r.triangles/1e6).toFixed(2)+'M'};
+window.play=(n)=>{w.ready();w.S.bot=1;w.S.mode='play';w.S.ph=0;document.querySelector('#hint').className='';document.querySelector('#title').className='panel';go(n)};
+window.shot=(s,v,n=1)=>{w.dbg.ts=s;w.title();w.dbg.ts=undefined;w.dbg.view=v;w.S.mode='none';for(let i=0;i<30;i++){w.S.ph=9;w.place(1/60)}w.draw();w.draw()};
+window.st=document.createElement('style');st.textContent='#title,#hint,#over,#au{display:none!important}*{transition:none!important}';document.head.append(st);
+window.live=async(ms)=>{w.dbg.hold=0;const a=[];let l=performance.now();const e=l+ms;while(performance.now()<e){await new Promise(requestAnimationFrame);const n=performance.now();a.push(n-l);l=n}w.dbg.hold=1;a.shift();const s=[...a].sort((x,y)=>x-y);return{fps:+(1000*a.length/a.reduce((x,y)=>x+y,0)).toFixed(1),med:+s[a.length>>1].toFixed(1),p95:+s[a.length*.95|0].toFixed(1),max:+s.at(-1).toFixed(0),over25:a.filter(x=>x>25).length,n:a.length,q:w.q,score:w.S.score,mode:w.S.mode}};
+window.soak=(m)=>{const o=[];for(let k=0;k<m;k++){w.ready();w.S.bot=1;w.S.mode='play';let i=0;for(;i<120*120&&w.S.mode=='play';i++){w.S.t+=1/120;w.step(1/120)}o.push(w.S.score+(w.S.mode=='play'?'ok':'@'+w.S.next))}return o.join(' ')};
+window.from=(z,n=20)=>{w.ready();const N=w.pipes.length,k=Math.round(z*N);w.S.next=k;w.S.s=k*w.LEN/N-8.4;w.S.y=w.S.cy=w.pipes[k].y;w.S.bot=1;w.S.mode='play';document.querySelector('#hint').className='';go(n)};
+window.lap=async()=>{const o={};for(const [n,z] of [['forest',.52],['jungle',.045],['canyon',.2],['falls',.355],['rapids',.59],['lake',.77]]){w.setq(1);from(z,3);const a=await live(7000);o[n]=[a.fps,a.p95,a.over25,a.q.join('x'),a.mode]}return JSON.stringify(o)};
