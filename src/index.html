@@ -1,14 +1,41 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Hyperrealistic 3D Flappy Bird</title><meta name="description" content="Fly a feathered bird through a hyperrealistic 3D river valley, right in your browser.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Hyperrealistic 3D Flappy Bird - Play Free Online</title>
+<meta name="description" content="Play a hyperrealistic 3D flappy bird game free in your browser. Fly through jungle, canyon, waterfalls and rapids. No download, works on phone and computer.">
+<link rel="canonical" href="https://hyperrealistic-3d-flappy-bird.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1c3b28">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="3D Flappy Bird">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyperrealistic 3D Flappy Bird">
+<meta property="og:title" content="Hyperrealistic 3D Flappy Bird">
+<meta property="og:description" content="Play a hyperrealistic 3D flappy bird game free in your browser. Fly through jungle, canyon, waterfalls and rapids. No download, works on phone and computer.">
+<meta property="og:url" content="https://hyperrealistic-3d-flappy-bird.vercel.app/">
+<meta property="og:image" content="https://hyperrealistic-3d-flappy-bird.vercel.app/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A yellow feathered bird flying over a river in Hyperrealistic 3D Flappy Bird">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hyperrealistic 3D Flappy Bird">
+<meta name="twitter:description" content="Play a hyperrealistic 3D flappy bird game free in your browser. Fly through jungle, canyon, waterfalls and rapids. No download, works on phone and computer.">
+<meta name="twitter:image" content="https://hyperrealistic-3d-flappy-bird.vercel.app/share.jpg">
+<meta name="twitter:image:alt" content="A yellow feathered bird flying over a river in Hyperrealistic 3D Flappy Bird">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "Hyperrealistic 3D Flappy Bird", "url": "https://hyperrealistic-3d-flappy-bird.vercel.app/", "description": "Play a hyperrealistic 3D flappy bird game free in your browser. Fly through jungle, canyon, waterfalls and rapids. No download, works on phone and computer.", "image": "https://hyperrealistic-3d-flappy-bird.vercel.app/share.jpg", "genre": ["Arcade", "Casual"], "playMode": "SinglePlayer", "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires WebGL 2", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#a9cbb4;font-family:"Avenir Next","Nunito","Segoe UI",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #score{position:fixed;top:4.5vh;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(56px,11vh,120px);line-height:1;text-shadow:0 3px 14px #0b2a1466;font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .3s}#score.on{opacity:1}#score.pop{animation:p .22s}@keyframes p{40%{transform:scale(1.16)}}
 .panel{position:fixed;left:0;right:0;bottom:0;padding:18vh 24px max(6vh,28px);text-align:center;background:linear-gradient(#0c251500,#0c2515b8 70%);opacity:0;pointer-events:none;transition:opacity .35s}.panel.on{opacity:1;pointer-events:auto}
-h1{font-weight:900;font-size:clamp(26px,min(9vh,8.6vw),92px);line-height:1;letter-spacing:-.02em;text-shadow:0 4px 22px #0b2a1488}h2{font-weight:900;font-size:clamp(34px,6vh,60px);line-height:1.1}p{font-size:18px;line-height:1.5;margin-top:10px;font-weight:600}
+h1,.h1{font-weight:900;font-size:clamp(26px,min(9vh,8.6vw),92px);line-height:1;letter-spacing:-.02em;text-shadow:0 4px 22px #0b2a1488}h2{font-weight:900;font-size:clamp(34px,6vh,60px);line-height:1.1}p{font-size:18px;line-height:1.5;margin-top:10px;font-weight:600}
 button{font:inherit;color:inherit;border:0;cursor:pointer}.go{margin-top:20px;background:#ffc42e;color:#3b2500;font-weight:800;font-size:22px;padding:15px 46px;border-radius:14px}.go:hover{background:#ffd159}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #au{position:fixed;top:16px;right:16px;display:flex;gap:8px;z-index:3}#au button{background:#0c2515a6;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px}
 #hint{position:fixed;left:0;right:0;top:66%;text-align:center;font-weight:800;font-size:24px;text-shadow:0 2px 12px #0b2a14aa;opacity:0;transition:opacity .3s;pointer-events:none}#hint.on{opacity:1}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#1c3b28;transition:opacity .7s;z-index:5}#load.off{opacity:0;pointer-events:none}#bar{width:240px;height:6px;border-radius:3px;background:#ffffff2e;margin:22px auto 0;overflow:hidden}#bar i{display:block;height:100%;width:4%;background:#ffc42e;transition:width .25s}
-@media(prefers-reduced-motion:reduce){#score.pop{animation:none}}#places{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}#places button{background:#0c2515a6;padding:10px 16px;border-radius:10px;font-weight:700;font-size:16px}#places button:hover{background:#0c2515e0}#places button[aria-pressed=true]{background:#fff;color:#173a22}#place{display:block;margin:14px auto 0;background:none;font-weight:700;font-size:16px;padding:8px 14px;border-radius:10px}#place:hover{background:#0c2515a6}</style></head><body><canvas id="c"></canvas><div id="score">0</div><div id="hint">Press Space or tap to flap</div>
+@media(prefers-reduced-motion:reduce){#score.pop{animation:none}}#places{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}#places button{background:#0c2515a6;padding:10px 16px;border-radius:10px;font-weight:700;font-size:16px}#places button:hover{background:#0c2515e0}#places button[aria-pressed=true]{background:#fff;color:#173a22}#place{display:block;margin:14px auto 0;background:none;font-weight:700;font-size:16px;padding:8px 14px;border-radius:10px}#place:hover{background:#0c2515a6}</style></head><body><canvas id="c" role="img" aria-label="The game: a yellow bird flying along a river"></canvas><div id="score">0</div><div id="hint">Press Space or tap to flap</div>
 <div id="au"><button id="mu"></button><button id="so"></button></div>
-<div id="title" class="panel"><h1>Hyperrealistic 3D<br>Flappy Bird</h1><p>Fly through the gaps. Press Space, or tap, to flap.</p><div id="places" role="group" aria-label="Start place"></div><button class="go" id="play">Fly</button></div>
+<div id="title" class="panel"><h1>Hyperrealistic 3D <br>Flappy Bird</h1><p>Fly through the gaps. Press Space, or tap, to flap.</p><div id="places" role="group" aria-label="Start place"></div><button class="go" id="play">Fly</button></div>
 <div id="over" class="panel"><h2 id="res"></h2><p id="bst"></p><button class="go" id="again">Fly again</button><button id="place">Change start place</button></div>
-<div id="load"><h1>Hyperrealistic 3D<br>Flappy Bird</h1><p id="lt">Growing the forest</p><div id="bar"><i></i></div></div><script>/*BUNDLE*/</script></body></html>
+<div id="load"><div class="h1">Hyperrealistic 3D <br>Flappy Bird</div><p id="lt">Growing the forest</p><div id="bar"><i></i></div></div><noscript><p style="position:fixed;inset:auto 0 12vh;z-index:6;text-align:center">Please turn on JavaScript to play.</p></noscript>
+<script src="/*GAME*/" onerror="document.getElementById('lt').textContent='The game could not load. Check your connection and reload the page.'"></script></body></html>
